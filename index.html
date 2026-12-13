@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jurnal Keagamaan SMANPRO</title>
+<meta name="description" content="Jurnal Ibadah Siswa SMA Negeri 1 Pronojiwo">
+<meta name="theme-color" content="#1e1550">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jurnal Keagamaan">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#1e1550;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f4f2fa}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(160deg,#1e1550,#3a2a8c);color:#fff;transition:opacity .4s;z-index:2;text-align:center;padding:20px}
+  #splash img{width:110px;height:110px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  #splash b{font-size:20px;letter-spacing:.5px;color:#f6d77a}
+  #splash small{opacity:.85}
+  .spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.25);border-top-color:#f6d77a;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #off{display:none;position:fixed;inset:0;z-index:3;background:#1e1550;color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}
+  #off button{background:#e3b23c;color:#1e1550;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icons/icon-192.png" alt="logo">
+  <b>JURNAL KEAGAMAAN SMANPRO</b>
+  <small>Jurnal Ibadah Siswa · SMA Negeri 1 Pronojiwo</small>
+  <div class="spin"></div>
+</div>
+<div id="off">
+  <div style="font-size:42px">📶</div>
+  <b>Tidak ada koneksi internet</b>
+  <small>Aplikasi membutuhkan internet. Periksa data seluler atau Wi-Fi, lalu coba lagi.</small>
+  <button onclick="location.reload()">Coba lagi</button>
+</div>
+<iframe id="app" title="Jurnal Keagamaan SMANPRO"
+  allow="clipboard-write; fullscreen"
+  src="https://script.google.com/macros/s/AKfycby1nFOVwo7wp53pekTDaJbV50nZCQseag2DLTTHT-bk0YMwgxpA0_srMVL9u6yAr2C6og/exec"></iframe>
+<script>
+  var APP_URL = "https://script.google.com/macros/s/AKfycby1nFOVwo7wp53pekTDaJbV50nZCQseag2DLTTHT-bk0YMwgxpA0_srMVL9u6yAr2C6og/exec";
+  var f = document.getElementById('app'), sp = document.getElementById('splash');
+  function tutupSplash(){ sp.style.opacity = 0; setTimeout(function(){ sp.style.display = 'none'; }, 400); }
+  f.addEventListener('load', function(){ setTimeout(tutupSplash, 600); });
+  setTimeout(tutupSplash, 12000);
+  function cekOnline(){ document.getElementById('off').style.display = navigator.onLine ? 'none' : 'flex'; }
+  window.addEventListener('online', function(){ cekOnline(); f.src = APP_URL; });
+  window.addEventListener('offline', cekOnline);
+  cekOnline();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+</script>
+</body>
+</html>

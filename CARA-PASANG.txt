@@ -1,0 +1,18 @@
+PWA JURNAL KEAGAMAAN SMANPRO
+============================
+Isi folder ini diunggah ke GitHub Pages (seperti PWA SIKAP dan Ekstrakurikuler).
+
+1. Buka github.com, login, lalu buat repository baru, misalnya: jurnal-keagamaan-smanpro (Public).
+2. Klik "uploading an existing file", lalu unggah SEMUA isi folder ini:
+   index.html, manifest.json, sw.js, dan folder icons (beserta 5 gambar di dalamnya).
+3. Klik "Commit changes".
+4. Buka Settings > Pages > Source: "Deploy from a branch", Branch: main, folder: / (root) > Save.
+5. Tunggu 1-2 menit. Alamat aplikasinya:
+   https://NAMA-AKUN.github.io/jurnal-keagamaan-smanpro/
+6. Buka alamat itu di Chrome HP > menu titik tiga > "Tambahkan ke layar utama" / "Instal aplikasi".
+
+Link Apps Script yang dipakai (sudah dimasukkan di index.html):
+https://script.google.com/macros/s/AKfycby1nFOVwo7wp53pekTDaJbV50nZCQseag2DLTTHT-bk0YMwgxpA0_srMVL9u6yAr2C6og/exec
+
+Jika nanti link Apps Script berganti, cukup ubah link itu di index.html (ada 2 tempat: src iframe dan APP_URL).
+Pembaruan aplikasi di Apps Script (Kelola deployment > Versi baru) langsung terlihat di PWA tanpa mengubah file ini.

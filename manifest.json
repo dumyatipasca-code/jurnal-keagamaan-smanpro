@@ -1,0 +1,17 @@
+{
+  "name": "Jurnal Keagamaan SMANPRO",
+  "short_name": "Jurnal Keagamaan",
+  "description": "Jurnal Ibadah Siswa SMA Negeri 1 Pronojiwo: Ramadhan, Al-Qur'an, Shalat, Wudhu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1550",
+  "theme_color": "#1e1550",
+  "lang": "id",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
