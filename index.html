@@ -41,11 +41,14 @@
   <button onclick="location.reload()">Coba lagi</button>
 </div>
 <iframe id="app" title="Jurnal Keagamaan SMANPRO"
-  allow="clipboard-write; fullscreen"
-  src="https://script.google.com/macros/s/AKfycby1nFOVwo7wp53pekTDaJbV50nZCQseag2DLTTHT-bk0YMwgxpA0_srMVL9u6yAr2C6og/exec"></iframe>
+  allow="clipboard-write; fullscreen"></iframe>
 <script>
   var APP_URL = "https://script.google.com/macros/s/AKfycby1nFOVwo7wp53pekTDaJbV50nZCQseag2DLTTHT-bk0YMwgxpA0_srMVL9u6yAr2C6og/exec";
   var f = document.getElementById('app'), sp = document.getElementById('splash');
+  // login otomatis dari MY TARBIYAH: #sso=... diteruskan ke aplikasi lalu dihapus dari alamat
+  var cocok = location.hash.match(/sso=([^&]+)/);
+  f.src = APP_URL + (cocok ? '?sso=' + encodeURIComponent(decodeURIComponent(cocok[1])) : '');
+  if (cocok) try { history.replaceState(null, '', location.pathname); } catch (e) { }
   function tutupSplash(){ sp.style.opacity = 0; setTimeout(function(){ sp.style.display = 'none'; }, 400); }
   f.addEventListener('load', function(){ setTimeout(tutupSplash, 600); });
   setTimeout(tutupSplash, 12000);
